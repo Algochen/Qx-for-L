@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0e">
+  <meta name="description" content="陈致行写给宋晓玲的第一个七夕">
+  <title>与你有关的星河 · 宋晓玲</title>
+  <link rel="preload" as="image" href="assets/素材/爱情地图/南京/合照.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-locked">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <canvas id="ambient-stars" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="progress" class="page-progress" aria-hidden="true"></div>
+
+  <section id="gate" class="gate is-intro" aria-labelledby="gate-title">
+    <div class="gate-orbit" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </div>
+    <canvas id="gate-name-canvas" class="gate-name-canvas" aria-hidden="true"></canvas>
+    <div class="gate-status">
+      <span id="gate-music-status">音乐正在静候你的触碰</span>
+      <button id="gate-skip" type="button">跳过动画</button>
+    </div>
+    <div class="gate-inner">
+      <p class="monogram">CZX <span>×</span> SXL</p>
+      <p class="kicker">PRIVATE CONSTELLATION · 2026</p>
+      <h1 id="gate-title">有一片星河<br>只为你亮起</h1>
+      <div id="gate-invitation" class="gate-invitation">
+        <p>晓玲，有一份只属于你的七夕邀请。</p>
+        <button id="gate-start" type="button" class="primary-button"><span>开始进入</span><b aria-hidden="true">→</b></button>
+      </div>
+      <div id="gate-formed-name" class="gate-formed-name" aria-hidden="true">
+        <span>TO THE ONE I LOVE</span><strong>宋晓玲</strong>
+      </div>
+      <form id="gate-form" class="gate-form" novalidate>
+        <label for="anniversary-code">我们的纪念日</label>
+        <div class="code-row">
+          <input id="anniversary-code" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="MMDD" aria-describedby="gate-message">
+          <button type="submit" class="primary-button"><span>开启</span><b aria-hidden="true">→</b></button>
+        </div>
+        <p id="gate-message" class="gate-message" aria-live="polite">从一个属于我们的日期开始</p>
+      </form>
+    </div>
+  </section>
+
+  <header class="site-header" aria-label="页面导航">
+    <a class="header-mark" href="#hero" aria-label="回到开头">CX <i>×</i> SXL</a>
+    <nav class="chapter-nav" aria-label="章节">
+      <a href="#timeline">时间</a>
+      <a href="#gallery">日常</a>
+      <a href="#map">远方</a>
+      <a href="#letter">情书</a>
+      <a href="#gift">礼物</a>
+    </nav>
+    <div class="header-tools">
+      <button id="motion-toggle" class="icon-button" type="button" aria-label="减少动画" title="减少动画">
+        <span aria-hidden="true">◌</span>
+      </button>
+      <button id="music-open" class="icon-button" type="button" aria-label="打开音乐" title="打开音乐">
+        <span aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="hero" aria-labelledby="hero-name">
+      <figure class="hero-media">
+        <img id="hero-image" alt="陈致行与宋晓玲在南京的合照" decoding="async">
+      </figure>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p id="hero-eyebrow" class="kicker"></p>
+        <h2 id="hero-name"></h2>
+        <p id="hero-lead" class="hero-lead"></p>
+        <p class="hero-signature">陈致行 <span>写给</span> 宋晓玲</p>
+      </div>
+      <a class="scroll-cue" href="#timekeeper" aria-label="进入我们的故事"><i></i><span>01</span></a>
+    </section>
+
+    <section id="timekeeper" class="timekeeper section-light" aria-labelledby="time-title">
+      <div class="section-shell time-layout">
+        <div class="section-heading reveal">
+          <p class="chapter-index">01 · TIME</p>
+          <h2 id="time-title">从那天起，<br>时间有了偏爱。</h2>
+        </div>
+        <div class="time-grid anniversary-dashboard reveal">
+          <article class="time-stat known-stat">
+            <strong id="known-days">0</strong>
+            <span>相识至今 · 天</span>
+            <small>始于 2022.08.09</small>
+          </article>
+          <article class="countdown-card anniversary-dial">
+            <canvas id="anniversary-dust" class="anniversary-dust" aria-hidden="true"></canvas>
+            <div class="anniversary-orbit">
+              <i class="anniversary-aura aura-gold" aria-hidden="true"></i>
+              <i class="anniversary-aura aura-rose" aria-hidden="true"></i>
+              <svg class="anniversary-ring" viewBox="0 0 240 240" aria-hidden="true">
+                <circle class="ring-track" cx="120" cy="120" r="106"></circle>
+                <circle id="anniversary-progress-ring" class="ring-progress" cx="120" cy="120" r="106"></circle>
+              </svg>
+              <div class="anniversary-center">
+                <span>NEXT ANNIVERSARY</span>
+                <strong>11.15</strong>
+                <small id="anniversary-year">2026</small>
+              </div>
+            </div>
+            <div id="anniversary-countdown" class="countdown" aria-label="距离下一个纪念日"></div>
+            <p>每一秒，都在向我们靠近</p>
+          </article>
+          <article class="time-stat love-stat">
+            <strong id="love-days">0</strong>
+            <span>相爱至今 · 天</span>
+            <small>始于 2025.11.15</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="relationship-poem" class="relationship-poem" aria-labelledby="relationship-poem-title">
+      <div class="relationship-poem-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="section-shell relationship-poem-layout">
+        <div class="relationship-poem-index reveal">
+          <p class="chapter-index">INTERLUDE · OUR NUMBERS</p>
+          <span>2022.08.09</span><i></i><span>TODAY</span>
+        </div>
+        <div class="relationship-poem-copy reveal">
+          <h2 id="relationship-poem-title">从那一天起，<br>数字也开始偏向我们。</h2>
+          <p>从二〇二二年八月九日起，<br>两座城市之间，开始有了一条看不见的路。</p>
+          <p>它穿过 <strong id="poem-known-days">0</strong> 个相识的日夜，<br>又认真收藏了 <strong id="poem-love-days">0</strong> 个相爱的清晨与晚安。</p>
+          <p>它从十堰与合肥出发，<br>停靠南京与大连，最后把所有坐标写成同一句话：</p>
+          <blockquote>陈致行与宋晓玲，<br>仍在认真走向彼此。</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="timeline-section" aria-labelledby="timeline-title">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="chapter-index">02 · FIRSTS</p>
+          <h2 id="timeline-title">许多个第一次，<br>拼成了我们。</h2>
+          <p>每一帧都有坐标，每一次靠近都有回声。</p>
+        </div>
+        <div id="timeline-list" class="timeline-list"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section section-light" aria-labelledby="gallery-title">
+      <div class="section-shell">
+        <div class="gallery-head reveal">
+          <div class="section-heading">
+            <p class="chapter-index">03 · ORDINARY DAYS</p>
+            <h2 id="gallery-title">爱藏在没有标题的日常里。</h2>
+          </div>
+          <div class="segmented" role="group" aria-label="回忆类型">
+            <button class="is-active" type="button" data-filter="all">全部</button>
+            <button type="button" data-filter="photo">照片</button>
+            <button type="button" data-filter="video">片段</button>
+          </div>
+        </div>
+      </div>
+      <div id="gallery-experience" class="gallery-experience">
+        <div class="gallery-stage" tabindex="0" aria-label="沉浸式回忆放映厅">
+          <div id="gallery-backdrop" class="gallery-backdrop is-front" aria-hidden="true"></div>
+          <div id="gallery-backdrop-next" class="gallery-backdrop" aria-hidden="true"></div>
+          <div class="gallery-cinema-shade" aria-hidden="true"></div>
+          <div class="gallery-progress" aria-hidden="true"><i id="gallery-progress-fill"></i></div>
+          <div id="gallery-track" class="gallery-track"></div>
+          <div class="gallery-caption" aria-live="polite">
+            <span id="gallery-chapter">靠近的开始</span>
+            <p id="gallery-date">2025.11</p>
+          </div>
+          <div class="gallery-hud">
+            <div class="gallery-controls">
+              <button id="gallery-prev" class="icon-button dark" type="button" aria-label="上一段回忆" title="上一段">←</button>
+              <span><b id="gallery-current">01</b> / <i id="gallery-total">00</i></span>
+              <button id="gallery-play" class="gallery-play" type="button" aria-label="暂停自动播放" title="暂停自动播放"><i aria-hidden="true">Ⅱ</i><span>自动播放</span></button>
+              <button id="gallery-next" class="icon-button dark" type="button" aria-label="下一段回忆" title="下一段">→</button>
+            </div>
+            <div id="gallery-thumbs" class="gallery-thumbs" aria-label="回忆胶片导航"></div>
+          </div>
+          <div class="gallery-interlude" aria-hidden="true"><i></i><span>下一幕，仍然是我们</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="map-section" aria-labelledby="map-title">
+      <div class="section-shell map-header reveal">
+        <div class="section-heading">
+          <p class="chapter-index">04 · OUR MAP</p>
+          <h2 id="map-title">四座城，<br>一条正在延伸的路。</h2>
+        </div>
+        <p>十堰与合肥，是我们各自出发的地方。南京与大连，是世界替我们保存下来的共同坐标。</p>
+      </div>
+      <div class="map-canvas reveal">
+        <div class="map-legend" aria-label="地图图例"><span><i class="home"></i>生活原点</span><span><i class="memory"></i>共同足迹</span></div>
+        <svg class="route-line" viewBox="0 0 1000 400" role="img" aria-label="十堰、合肥、南京与大连的爱情路线">
+          <path class="route-base" d="M90 245 C210 150 315 260 420 210"></path>
+          <path class="route-home" d="M90 245 C210 150 315 260 420 210"></path>
+          <path class="route-base" d="M420 210 C560 120 650 220 760 190 S895 290 930 95"></path>
+          <path id="route-draw" class="route-draw" d="M420 210 C560 120 650 220 760 190 S895 290 930 95"></path>
+          <path id="route-flow" class="route-flow" d="M90 245 C210 150 315 260 420 210 C560 120 650 220 760 190 S895 290 930 95"></path>
+          <circle class="route-traveler" r="4">
+            <animateMotion dur="13s" repeatCount="indefinite" rotate="auto"><mpath href="#route-flow"></mpath></animateMotion>
+          </circle>
+        </svg>
+        <button class="map-point home-point" style="--x:9%;--y:61%" data-city="shiyan" type="button"><i></i><b>十堰</b><small>致行生活的城市</small></button>
+        <button class="map-point home-point" style="--x:42%;--y:52%" data-city="hefei" type="button"><i></i><b>合肥</b><small>晓玲生活的城市</small></button>
+        <button class="map-point" style="--x:76%;--y:47%" data-place="nanjing" type="button"><i></i><b>南京</b><small>第一次旅行</small></button>
+        <button class="map-point" style="--x:93%;--y:24%" data-place="dalian" type="button"><i></i><b>大连</b><small>一起看海</small></button>
+      </div>
+      <div class="section-shell">
+        <div id="place-detail" class="place-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="portraits" class="portraits-section section-light" aria-labelledby="portraits-title">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <p class="chapter-index">05 · IN MY EYES</p>
+          <h2 id="portraits-title">我眼里的你，<br>有很多可爱的时刻。</h2>
+        </div>
+        <div id="portrait-grid" class="portrait-grid"></div>
+        <div class="gratitude">
+          <div class="gratitude-intro reveal">
+            <p class="chapter-index">AND, THANK YOU</p>
+            <h3>谢谢你，<br>选择认真地爱我。</h3>
+            <p>那些被你放进这段关系里的认真，我都想一件一件记住。</p>
+          </div>
+          <div id="gratitude-lines" class="gratitude-lines"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="constellation" class="constellation-section" aria-labelledby="constellation-title">
+      <div class="constellation-atmosphere" aria-hidden="true"></div>
+      <svg id="constellation-writing" class="constellation-writing" viewBox="0 0 1200 620" role="img" aria-label="用流动的线条描绘宋晓玲，完成后两束心光相遇，让宋晓玲与陈致行的名字随心跳交替浮现">
+        <defs>
+          <filter id="name-line-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur"></feGaussianBlur>
+            <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+          </filter>
+          <filter id="heart-soft-glow" x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="9" result="heart-blur"></feGaussianBlur>
+            <feMerge><feMergeNode in="heart-blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+          </filter>
+          <radialGradient id="brush-light"><stop offset="0" stop-color="#fff9df"></stop><stop offset=".3" stop-color="#e5c98a"></stop><stop offset="1" stop-color="#e5c98a" stop-opacity="0"></stop></radialGradient>
+          <linearGradient id="heart-line-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf2"></stop><stop offset=".34" stop-color="#ead59f"></stop><stop offset=".68" stop-color="#dba7ab"></stop><stop offset="1" stop-color="#fff1d4"></stop></linearGradient>
+          <radialGradient id="heart-fill-gradient" cx="50%" cy="50%" r="61%"><stop offset="0" stop-color="#dca6ad" stop-opacity=".19"></stop><stop offset=".52" stop-color="#e5c98a" stop-opacity=".06"></stop><stop offset="1" stop-color="#08090c" stop-opacity="0"></stop></radialGradient>
+          <path id="heart-desktop-forward" pathLength="100" d="M600 566 C552 532 180 457 145 252 C119 99 242 29 365 44 C472 57 551 133 600 188 C649 133 728 57 835 44 C958 29 1081 99 1055 252 C1020 457 648 532 600 566 Z"></path>
+          <path id="heart-desktop-left" d="M600 566 C552 532 180 457 145 252 C119 99 242 29 365 44 C472 57 551 133 600 188"></path>
+          <path id="heart-desktop-right" d="M600 566 C648 532 1020 457 1055 252 C1081 99 958 29 835 44 C728 57 649 133 600 188"></path>
+          <path id="heart-mobile-forward" pathLength="100" d="M600 582 C550 548 190 470 165 255 C146 96 258 27 374 43 C476 58 553 138 600 196 C647 138 724 58 826 43 C942 27 1054 96 1035 255 C1010 470 650 548 600 582 Z"></path>
+          <path id="heart-mobile-left" d="M600 582 C550 548 190 470 165 255 C146 96 258 27 374 43 C476 58 553 138 600 196"></path>
+          <path id="heart-mobile-right" d="M600 582 C650 548 1010 470 1035 255 C1054 96 942 27 826 43 C724 58 647 138 600 196"></path>
+        </defs>
+        <g id="constellation-heart" class="constellation-heart" aria-hidden="true">
+          <g class="heart-shape heart-shape-desktop">
+            <use href="#heart-desktop-forward" class="heart-surface"></use>
+            <use href="#heart-desktop-forward" class="heart-frame-glow" pathLength="1"></use>
+            <use href="#heart-desktop-forward" class="heart-frame-soft" pathLength="1"></use>
+            <use href="#heart-desktop-forward" class="heart-frame-line" pathLength="1"></use>
+            <use href="#heart-desktop-left" class="heart-meet-glow heart-meet-left"></use>
+            <use href="#heart-desktop-left" class="heart-meet-core heart-meet-left"></use>
+            <use href="#heart-desktop-right" class="heart-meet-glow heart-meet-right"></use>
+            <use href="#heart-desktop-right" class="heart-meet-core heart-meet-right"></use>
+            <circle class="heart-closure-ring" cx="600" cy="566" r="12"></circle>
+          </g>
+          <g class="heart-shape heart-shape-mobile">
+            <use href="#heart-mobile-forward" class="heart-surface"></use>
+            <use href="#heart-mobile-forward" class="heart-frame-glow" pathLength="1"></use>
+            <use href="#heart-mobile-forward" class="heart-frame-soft" pathLength="1"></use>
+            <use href="#heart-mobile-forward" class="heart-frame-line" pathLength="1"></use>
+            <use href="#heart-mobile-left" class="heart-meet-glow heart-meet-left"></use>
+            <use href="#heart-mobile-left" class="heart-meet-core heart-meet-left"></use>
+            <use href="#heart-mobile-right" class="heart-meet-glow heart-meet-right"></use>
+            <use href="#heart-mobile-right" class="heart-meet-core heart-meet-right"></use>
+            <circle class="heart-closure-ring" cx="600" cy="582" r="12"></circle>
+          </g>
+        </g>
+        <g id="xiaoling-name" class="name-layer xiaoling-name">
+          <g class="name-character" data-name-character="0">
+            <text class="name-line-aura" x="330" y="375" text-anchor="middle">宋</text>
+            <text class="name-line" x="330" y="375" text-anchor="middle">宋</text>
+          </g>
+          <g class="name-character" data-name-character="1">
+            <text class="name-line-aura" x="600" y="375" text-anchor="middle">晓</text>
+            <text class="name-line" x="600" y="375" text-anchor="middle">晓</text>
+          </g>
+          <g class="name-character" data-name-character="2">
+            <text class="name-line-aura" x="870" y="375" text-anchor="middle">玲</text>
+            <text class="name-line" x="870" y="375" text-anchor="middle">玲</text>
+          </g>
+        </g>
+        <g id="zhixing-name" class="name-layer zhixing-name" aria-hidden="true">
+          <text class="alternate-name-aura" x="600" y="375" text-anchor="middle">陈致行</text>
+          <text class="alternate-name-line" x="600" y="375" text-anchor="middle">陈致行</text>
+        </g>
+        <g class="relationship-marker" aria-hidden="true">
+          <text class="relationship-cross" x="600" y="342" text-anchor="middle">×</text>
+          <text class="relationship-dates" x="600" y="394" text-anchor="middle">2022.08.09 · 2025.11.15</text>
+        </g>
+        <circle id="constellation-brush" class="constellation-brush" cx="330" cy="355" r="28" fill="url(#brush-light)"></circle>
+      </svg>
+      <div class="constellation-copy">
+        <p class="chapter-index">06 · CONSTELLATION</p>
+        <h2 id="constellation-title">一笔一画，写出她的名字。</h2>
+        <p id="star-status" aria-live="polite">名字完成度 <b>0</b>%</p>
+      </div>
+      <button id="add-star" class="star-button" type="button" aria-label="描摹下一笔"><i aria-hidden="true">✦</i><span>描摹下一笔</span></button>
+      <p id="constellation-complete-note" class="constellation-complete-note" aria-live="polite">名字被心光拥住了。</p>
+    </section>
+
+    <section id="letter" class="letter-section" aria-labelledby="letter-title">
+      <div class="section-shell letter-layout">
+        <div class="letter-aside reveal">
+          <p class="chapter-index">07 · A LETTER</p>
+          <h2 id="letter-title">给你的一封信</h2>
+          <time datetime="2026-08-19">二〇二六年七夕</time>
+        </div>
+        <article id="letter-body" class="letter-body"></article>
+      </div>
+    </section>
+
+    <section id="future" class="future-section section-light" aria-labelledby="future-title">
+      <div class="section-shell future-layout">
+        <div class="section-heading reveal">
+          <p class="chapter-index">08 · SOMEDAY</p>
+          <h2 id="future-title">未来不是远方，<br>是我们想一起做的事。</h2>
+          <p><span id="future-count">0</span> 个约定，已经被你放进未来。</p>
+        </div>
+        <div class="future-board">
+          <svg id="future-sky" class="future-sky" viewBox="0 0 800 360" aria-hidden="true">
+            <g id="future-star-lines"></g><g id="future-star-nodes"></g>
+          </svg>
+          <div id="future-list" class="future-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capsule" class="capsule-section" aria-labelledby="capsule-title">
+      <div class="section-shell capsule-layout">
+        <div class="section-heading reveal">
+          <p class="chapter-index">09 · NEXT QIXI</p>
+          <h2 id="capsule-title">把一句话，<br>留给下一个七夕。</h2>
+        </div>
+        <div class="capsule-vessel reveal">
+          <div class="capsule-halo" aria-hidden="true"></div>
+          <button id="capsule-open" class="capsule-object" type="button" aria-label="打开时光胶囊">
+            <span></span><i></i><b>CX × SXL</b>
+          </button>
+          <p id="capsule-date">SEALED · 2027</p>
+        </div>
+        <blockquote id="capsule-message" class="capsule-message" aria-hidden="true"></blockquote>
+      </div>
+    </section>
+
+    <section id="gift" class="gift-section section-light" aria-labelledby="gift-title">
+      <div class="section-shell gift-layout">
+        <div class="section-heading reveal">
+          <p class="chapter-index">10 · A LITTLE GIFT</p>
+          <h2 id="gift-title">有一份礼物，<br>正在等你带它回家。</h2>
+          <p>它叫小七，已经记住你的名字。</p>
+        </div>
+        <div id="gift-wrap" class="gift-wrap reveal">
+          <button id="gift-box" class="gift-box" type="button" aria-label="拆开七夕礼物">
+            <span class="gift-lid"></span><span class="gift-body"></span><i></i>
+            <b>TO XIAOLING</b>
+          </button>
+          <div id="pet-home" class="pet-home" aria-hidden="true">
+            <div class="pet-sky"><i></i><i></i><i></i></div>
+            <div id="pet-message" class="pet-message">晓玲，我等到你啦。</div>
+            <div class="pet-reward-ledger">心意纸条 <b id="pet-reward-count">0</b></div>
+            <div class="pet-keepsakes" aria-label="小七送出的收藏">
+              <span>收藏 <b id="pet-keepsake-count">0</b> / 3</span>
+              <i data-keepsake="0" title="小七的第一朵花">✦</i><i data-keepsake="1" title="小七的第二朵花">✦</i><i data-keepsake="2" title="小七的第三朵花">✦</i>
+            </div>
+            <div id="pet-hand" class="pet-hand" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i></div>
+            <div id="pet-treat" class="pet-treat" aria-hidden="true"><span></span><i></i></div>
+            <div id="pet-reward-note" class="pet-reward-note" aria-live="polite"></div>
+            <div class="pet-hearts" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="pet-sleep-sign" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>
+            <div id="puppy" class="puppy" role="img" aria-label="一只叫小七的电子小狗">
+              <span class="dog-tail"></span>
+              <span class="dog-body"></span>
+              <span class="dog-head">
+                <i class="ear left"></i><i class="ear right"></i>
+                <b class="eye left"></b><b class="eye right"></b>
+                <b class="dog-cheek left"></b><b class="dog-cheek right"></b>
+                <em class="muzzle"><i></i></em>
+                <b class="dog-tongue"></b>
+              </span>
+              <span class="dog-leg one"></span><span class="dog-leg two"></span>
+              <span class="dog-shadow"></span>
+            </div>
+            <div id="pet-ball" class="pet-ball" aria-hidden="true"></div>
+            <div class="pet-stats">
+              <span>亲密 <i><b id="bond-bar"></b></i></span>
+              <span>活力 <i><b id="energy-bar"></b></i></span>
+            </div>
+            <div class="pet-actions" role="group" aria-label="和小七互动">
+              <button type="button" data-pet-action="pet">摸摸</button>
+              <button type="button" data-pet-action="feed">投喂</button>
+              <button type="button" data-pet-action="play">玩球</button>
+              <button type="button" data-pet-action="sleep">晚安</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="finale" class="finale" aria-labelledby="finale-title">
+      <div class="finale-montage" aria-hidden="true">
+        <img src="assets/素材/关于时间轴/第一次见面.jpg" alt="" loading="lazy">
+        <img src="assets/素材/爱情地图/南京/合照.jpg" alt="" loading="lazy">
+        <img src="assets/素材/关于时间轴/七夕蛋糕.jpg" alt="" loading="lazy">
+      </div>
+      <div class="finale-shade" aria-hidden="true"></div>
+      <div class="finale-copy reveal">
+        <p class="chapter-index">OUR FIRST QIXI</p>
+        <h2 id="finale-title">七夕快乐，宋晓玲。</h2>
+        <p>俯身时，足尖相触如并蒂初绽；平视间，星子坠入彼此的瞳渊；待举目，便成了同一片夜空下，两缕交缠的风。</p>
+        <strong>陈致行 <i>×</i> 宋晓玲</strong>
+        <button id="card-create" class="outline-button" type="button"><span>生成我们的纪念卡</span><b aria-hidden="true">↓</b></button>
+      </div>
+      <button id="secret-star" class="secret-star" type="button" aria-label="一颗尚未点亮的星" aria-hidden="true"><i></i></button>
+    </section>
+  </main>
+
+  <footer>
+    <p>陈致行 × 宋晓玲</p>
+    <p>始于 2022.08.09 · 未完待续</p>
+  </footer>
+
+  <aside id="music-player" class="music-player" aria-label="音乐播放器" aria-hidden="true">
+    <button id="music-close" class="icon-button" type="button" aria-label="收起音乐播放器" title="收起">×</button>
+    <div class="vinyl" aria-hidden="true"><i></i></div>
+    <div class="track-info">
+      <p id="track-title">心动</p>
+      <span id="track-artist">奚缘</span>
+    </div>
+    <div class="track-controls">
+      <button id="track-prev" type="button" aria-label="上一首" title="上一首">↶</button>
+      <button id="track-play" class="play-button" type="button" aria-label="播放" title="播放">▶</button>
+      <button id="track-next" type="button" aria-label="下一首" title="下一首">↷</button>
+    </div>
+    <div class="track-progress">
+      <span id="track-time">0:00</span>
+      <input id="track-seek" type="range" min="0" max="100" value="0" aria-label="歌曲进度">
+      <span id="track-duration">0:00</span>
+    </div>
+    <div class="volume-control">
+      <button id="track-mute" type="button" aria-label="静音" title="静音"><span aria-hidden="true">♪</span></button>
+      <input id="track-volume" type="range" min="0" max="1" value="0.55" step="0.01" aria-label="音量">
+      <output id="track-volume-value" for="track-volume">55%</output>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </aside>
+
+  <dialog id="memory-dialog" class="memory-dialog">
+    <button id="memory-close" class="dialog-close" type="button" aria-label="关闭回忆" title="关闭">×</button>
+    <div id="memory-content" class="memory-content"></div>
+    <div class="dialog-nav">
+      <button id="memory-prev" class="icon-button" type="button" aria-label="上一段回忆">←</button>
+      <span id="memory-index">01 / 01</span>
+      <button id="memory-next" class="icon-button" type="button" aria-label="下一段回忆">→</button>
+    </div>
+  </dialog>
+
+  <dialog id="card-dialog" class="card-dialog">
+    <button id="card-close" class="dialog-close" type="button" aria-label="关闭纪念卡" title="关闭">×</button>
+    <canvas id="keepsake-canvas" width="1080" height="1440"></canvas>
+    <a id="card-download" class="primary-button" download="陈致行与宋晓玲的第一个七夕.png"><span>保存纪念卡</span><b aria-hidden="true">↓</b></a>
+  </dialog>
+
+  <dialog id="easter-dialog" class="easter-dialog">
+    <button id="easter-close" class="dialog-close" type="button" aria-label="关闭隐藏告白" title="关闭">×</button>
+    <figure>
+      <img src="assets/素材/彩蛋/彩蛋.jpg" alt="只给晓玲看的照片">
+      <figcaption>
+        <span>ONLY FOR XIAOLING</span>
+        <h2>我偏爱你，<br>不是因为星河恰好明亮。</h2>
+        <p>是因为你望向我的时候，世界才有了光。宋晓玲，在所有平行时空里，我依然会认真走向你。</p>
+        <strong>陈致行 · 2026 七夕</strong>
+      </figcaption>
+    </figure>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
